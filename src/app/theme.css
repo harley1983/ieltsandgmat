@@ -1,0 +1,91 @@
+/* The look of the whole app lives here: colours, borders, shadows, radii, fonts, component classes. */
+
+:root {
+  color-scheme: light dark;
+  --cream: light-dark(#f3f0e8, #1e1d1a);
+  --paper: light-dark(#fbfaf4, #292723);
+  --ink: light-dark(#1a1a1a, #f3f0e8);
+  --muted: light-dark(#55534d, #bdb9ae);
+  --edge: light-dark(#1a1a1a, #e9e4d6);
+  --on-tint: #1a1a1a; /* text on yellow, coral, mint and pink in both themes */
+  --yellow: light-dark(#ffd84d, #efcd5c);
+  --coral: light-dark(#f28b76, #e39482);
+  --blue: light-dark(#4a5fd6, #8b9aec);
+  --lavender: light-dark(#e4e8fa, #353849);
+  --mint: light-dark(#bfe8d6, #a9d3c1);
+  --pink: light-dark(#f9c6d4, #e3b2c0);
+  --on-blue: light-dark(#ffffff, #14141c);
+  --good: light-dark(#17663a, #8fd9ae);
+  --bad: light-dark(#a8243f, #f5a3b8);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+@theme inline {
+  --color-bg: var(--cream);
+  --color-surface: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--edge);
+  --color-edge: var(--edge);
+  --color-on-tint: var(--on-tint);
+  --color-yellow: var(--yellow);
+  --color-coral: var(--coral);
+  --color-blue: var(--blue);
+  --color-lavender: var(--lavender);
+  --color-mint: var(--mint);
+  --color-pink: var(--pink);
+  /* names the other screens already use */
+  --color-accent: var(--blue);
+  --color-accent-soft: var(--lavender);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-series-1: var(--blue);
+  --color-series-2: var(--coral);
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-baloo), var(--font-space-grotesk), system-ui, sans-serif;
+  --radius-card: 20px;
+  --shadow-hard: 4px 4px 0 var(--edge);
+  --shadow-lift: 6px 6px 0 var(--edge);
+  --shadow-small: 2px 2px 0 var(--edge);
+}
+
+@layer components {
+  .nb-card { border: 2.5px solid var(--edge); border-radius: var(--radius-card); background: var(--paper); box-shadow: var(--shadow-hard); }
+  .nb-press { transition: transform 0.12s ease-out, box-shadow 0.12s ease-out; cursor: pointer; }
+  .nb-press:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-lift); }
+  .nb-press:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--edge); }
+  .nb-btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 2.5px solid var(--edge); border-radius: 999px; padding: 0 20px; font-weight: 700; box-shadow: var(--shadow-hard); }
+  .nb-pill { display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--edge); border-radius: 999px; padding: 2px 10px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .nb-display { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
+  /* one card split into cells, as in the reference: 2 by 2 on phones, one row on wide screens */
+  .nb-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; }
+  .nb-stats > * { padding: 14px 16px; border-color: var(--edge); }
+  .nb-stats > :nth-child(odd) { border-right-width: 2.5px; }
+  .nb-stats > :nth-child(-n + 2) { border-bottom-width: 2.5px; }
+  @media (min-width: 48rem) {
+    .nb-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .nb-stats > * { border-right-width: 2.5px; border-bottom-width: 0 !important; }
+    .nb-stats > :last-child { border-right-width: 0; }
+  }
+  .nb-label { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .nb-skeleton { border: 2.5px solid var(--edge); border-radius: var(--radius-card); background: var(--lavender); animation: nb-pulse 1.2s ease-in-out infinite alternate; }
+
+  .nb-tick { stroke-dasharray: 24; }
+  .nb-pop { animation: nb-pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both; }
+  .nb-pop .nb-tick { animation: nb-draw 0.3s 0.15s ease-out both; }
+  .nb-confetti { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border: 1px solid var(--edge); opacity: 0; animation: nb-burst 0.7s 0.15s ease-out forwards; }
+}
+
+@keyframes nb-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
+@keyframes nb-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes nb-burst { 0% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(220deg); } }
+@keyframes nb-pulse { to { opacity: 0.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-press { transition: none; }
+  .nb-press:hover, .nb-press:active { transform: none; }
+  .nb-pop, .nb-pop .nb-tick, .nb-skeleton { animation: none; }
+  .nb-confetti { display: none; }
+}

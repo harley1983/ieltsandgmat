@@ -16,6 +16,8 @@ export const en = {
   noMistakes: "No mistakes to review. Finish a set and wrong answers appear here.", missed: "times wrong", retry: "Practise these again",
   examDates: "Exam dates", minutesDay: "Study minutes", weekday: "Workdays", weekend: "Weekend days", targets: "Target scores", lastBands: "Last IELTS bands", language: "Language", theme: "Theme", system: "Same as device", light: "Light", dark: "Dark",
   importTitle: "Import your own questions", importText: "CSV or JSON. Every question needs a source and a license. Only import material you are allowed to use.", imported: "questions imported", skipped: "Problems found",
+  daysLeft: "days left", streakDays: "days in a row", score: "IELTS estimate", accuracy7: "accuracy, 7 days",
+  cheer0: "Do one task to start a streak.", cheer1: "Good start. Come back tomorrow!", cheer3: "Nice, {n} days in a row!", cheer7: "{n} days in a row. You are on fire!",
   resourcesIntro: "Official free material. It is the best guide to the real exams, so use it next to this app.",
 };
 
@@ -39,5 +41,7 @@ export const vi: Record<Key, string> = {
   noMistakes: "Chưa có lỗi nào. Làm xong một bộ, câu sai sẽ hiện ở đây.", missed: "lần sai", retry: "Luyện lại các câu này",
   examDates: "Ngày thi", minutesDay: "Số phút học", weekday: "Ngày làm việc", weekend: "Cuối tuần", targets: "Điểm mục tiêu", lastBands: "Band IELTS gần nhất", language: "Ngôn ngữ", theme: "Giao diện", system: "Theo thiết bị", light: "Sáng", dark: "Tối",
   importTitle: "Nhập câu hỏi của bạn", importText: "CSV hoặc JSON. Mỗi câu cần nguồn và giấy phép. Chỉ nhập tài liệu bạn được phép dùng.", imported: "câu đã nhập", skipped: "Có lỗi",
+  daysLeft: "ngày còn lại", streakDays: "ngày liên tiếp", score: "IELTS ước tính", accuracy7: "độ chính xác, 7 ngày",
+  cheer0: "Làm một bài để bắt đầu chuỗi ngày.", cheer1: "Khởi đầu tốt. Mai quay lại nhé!", cheer3: "Tuyệt, {n} ngày liên tiếp!", cheer7: "{n} ngày liên tiếp. Đang cháy quá!",
   resourcesIntro: "Tài liệu miễn phí chính thức. Đây là chuẩn sát đề thật nhất, hãy dùng song song với app.",
 };
