@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Passage {
+  id        String     @id
+  title     String
+  body      String     // JSON: text, audio script, figure
+  questions Question[]
+}
+
+model Question {
+  id          String   @id
+  exam        String
+  section     String
+  topic       String
+  type        String
+  difficulty  Int
+  passageId   String?
+  passage     Passage? @relation(fields: [passageId], references: [id])
+  prompt      String
+  payload     String   // JSON: options, parts, answer, accept, task
+  explanation String
+  source      String
+  license     String
+
+  @@index([exam, section])
+}

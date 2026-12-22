@@ -1,0 +1,43 @@
+export const en = {
+  app: "Exam Practice", today: "Today", practice: "Practice", writing: "Writing", mistakes: "Mistakes", resources: "Resources", settings: "Settings", learn: "GMAT basics",
+  quant: "Quantitative", verbal: "Verbal", data: "Data Insights", listening: "Listening", reading: "Reading", speaking: "Speaking", writing1: "Writing Task 1", writing2: "Writing Task 2", review: "Review mistakes",
+  plan: "Today's plan", min: "min", start: "Start", done: "Done", streak: "Day streak", daysTo: "days to", passed: "date passed",
+  estimates: "Where you stand", target: "Target", now: "Now", estimate: "Estimate, not an official score", lastResult: "last real result", noGmat: "No GMAT estimate yet. Take the diagnostic.", range: "likely range",
+  weak: "Weak areas", noWeak: "Answer at least two questions on a topic to see weak areas.", correctOf: "correct",
+  diagnostic: "GMAT diagnostic", diagnosticText: "15 questions, 5 per section, about 33 minutes. It gives you a first starting point.",
+  drill: "10-minute drill", drillText: "A short timed set. Difficulty follows your results in each section.",
+  question: "Question", of: "of", flag: "Flag", flagged: "Flagged", prev: "Back", next: "Next", reviewAnswers: "Review answers", submit: "Submit", unanswered: "unanswered", keepWorking: "Keep working", timeLeft: "Time left", timeUp: "Time is up. Submit to see your results.",
+  resume: "Continue your unfinished set", discard: "Discard and start new",
+  results: "Results", yourAnswer: "Your answer", rightAnswer: "Correct answer", blank: "No answer", explanation: "Explanation", again: "New set", home: "Back to today",
+  play: "Play recording", stop: "Stop", noVoice: "This browser cannot read the script aloud. The script is shown instead.", transcript: "Script", typeAnswer: "Type your answer",
+  task1: "Task 1", task2: "Task 2", words: "words", minWords: "at least", saved: "Saved on this device", getFeedback: "Get Claude feedback", copied: "Copied. Now paste it into the feedback page.", copyFailed: "Copying was blocked. Select the text below and copy it yourself.", openFeedback: "Open the feedback page", pasteBack: "Paste the result from Claude here", saveResult: "Save scores", badResult: "That is not a feedback result for this essay. Use the Copy result button on the feedback page.",
+  taskAch: "Task achievement or response", coherence: "Coherence and cohesion", lexis: "Lexical resource", grammar: "Grammar range and accuracy", band: "Estimated band", rewrite: "Rewritten paragraph", errors: "Main errors", model: "Plan and model answer", showModel: "Write first. Then open the model answer.", selfCheck: "Self-check", history: "Your essays", newEssay: "Write a new one", submitted: "Essay saved",
+  check1: "I answered every part of the question and kept one clear position or overview.", check2: "Each paragraph has one main idea, and the ideas are linked without overusing connectors.", check3: "I avoided repeating key words and used precise word pairs.", check4: "I checked articles, plurals, verb tenses and subject-verb agreement.",
+  noMistakes: "No mistakes to review. Finish a set and wrong answers appear here.", missed: "times wrong", retry: "Practise these again",
+  examDates: "Exam dates", minutesDay: "Study minutes", weekday: "Workdays", weekend: "Weekend days", targets: "Target scores", lastBands: "Last IELTS bands", language: "Language", theme: "Theme", system: "Same as device", light: "Light", dark: "Dark",
+  importTitle: "Import your own questions", importText: "CSV or JSON. Every question needs a source and a license. Only import material you are allowed to use.", imported: "questions imported", skipped: "Problems found",
+  resourcesIntro: "Official free material. It is the best guide to the real exams, so use it next to this app.",
+};
+
+export type Key = keyof typeof en;
+
+export const vi: Record<Key, string> = {
+  app: "Luyện thi", today: "Hôm nay", practice: "Luyện tập", writing: "Viết", mistakes: "Lỗi sai", resources: "Tài liệu", settings: "Cài đặt", learn: "Nhập môn GMAT",
+  quant: "Toán định lượng", verbal: "Ngôn ngữ", data: "Phân tích dữ liệu", listening: "Nghe", reading: "Đọc", speaking: "Nói", writing1: "Writing Task 1", writing2: "Writing Task 2", review: "Ôn lỗi sai",
+  plan: "Kế hoạch hôm nay", min: "phút", start: "Bắt đầu", done: "Xong", streak: "Ngày liên tiếp", daysTo: "ngày đến kỳ thi", passed: "đã qua ngày thi",
+  estimates: "Trình độ hiện tại", target: "Mục tiêu", now: "Hiện tại", estimate: "Chỉ là ước tính, không phải điểm chính thức", lastResult: "kết quả thi gần nhất", noGmat: "Chưa có ước tính GMAT. Hãy làm bài chẩn đoán.", range: "khoảng có thể",
+  weak: "Điểm yếu", noWeak: "Làm ít nhất hai câu trong một chủ đề để thấy điểm yếu.", correctOf: "đúng",
+  diagnostic: "Bài chẩn đoán GMAT", diagnosticText: "15 câu, mỗi phần 5 câu, khoảng 33 phút. Cho bạn điểm xuất phát đầu tiên.",
+  drill: "Bài luyện 10 phút", drillText: "Bộ câu ngắn có tính giờ. Độ khó điều chỉnh theo kết quả từng phần.",
+  question: "Câu", of: "trên", flag: "Đánh dấu", flagged: "Đã đánh dấu", prev: "Trước", next: "Tiếp", reviewAnswers: "Xem lại", submit: "Nộp bài", unanswered: "chưa trả lời", keepWorking: "Làm tiếp", timeLeft: "Còn lại", timeUp: "Hết giờ. Nộp bài để xem kết quả.",
+  resume: "Làm tiếp bộ đang dở", discard: "Bỏ và làm bộ mới",
+  results: "Kết quả", yourAnswer: "Bạn chọn", rightAnswer: "Đáp án đúng", blank: "Bỏ trống", explanation: "Giải thích", again: "Bộ mới", home: "Về hôm nay",
+  play: "Phát bài nghe", stop: "Dừng", noVoice: "Trình duyệt không đọc được. Lời thoại hiển thị bên dưới.", transcript: "Lời thoại", typeAnswer: "Nhập câu trả lời",
+  task1: "Task 1", task2: "Task 2", words: "từ", minWords: "tối thiểu", saved: "Đã lưu trên thiết bị", getFeedback: "Nhờ Claude chấm", copied: "Đã sao chép. Hãy dán vào trang chấm bài.", copyFailed: "Không sao chép được. Hãy chọn đoạn dưới và tự sao chép.", openFeedback: "Mở trang chấm bài", pasteBack: "Dán kết quả từ Claude vào đây", saveResult: "Lưu điểm", badResult: "Đây không phải kết quả của bài này. Hãy dùng nút Copy result trên trang chấm bài.",
+  taskAch: "Task achievement / response", coherence: "Mạch lạc và liên kết", lexis: "Vốn từ", grammar: "Ngữ pháp", band: "Band ước tính", rewrite: "Đoạn viết lại", errors: "Lỗi chính", model: "Dàn ý và bài mẫu", showModel: "Viết trước, rồi mới mở bài mẫu.", selfCheck: "Tự kiểm tra", history: "Bài đã viết", newEssay: "Viết bài mới", submitted: "Đã lưu bài",
+  check1: "Tôi trả lời đủ các phần và giữ một quan điểm hoặc overview rõ ràng.", check2: "Mỗi đoạn có một ý chính, liên kết tự nhiên, không lạm dụng từ nối.", check3: "Tôi tránh lặp từ khóa và dùng cụm từ chính xác.", check4: "Tôi đã kiểm tra mạo từ, số nhiều, thì và hòa hợp chủ vị.",
+  noMistakes: "Chưa có lỗi nào. Làm xong một bộ, câu sai sẽ hiện ở đây.", missed: "lần sai", retry: "Luyện lại các câu này",
+  examDates: "Ngày thi", minutesDay: "Số phút học", weekday: "Ngày làm việc", weekend: "Cuối tuần", targets: "Điểm mục tiêu", lastBands: "Band IELTS gần nhất", language: "Ngôn ngữ", theme: "Giao diện", system: "Theo thiết bị", light: "Sáng", dark: "Tối",
+  importTitle: "Nhập câu hỏi của bạn", importText: "CSV hoặc JSON. Mỗi câu cần nguồn và giấy phép. Chỉ nhập tài liệu bạn được phép dùng.", imported: "câu đã nhập", skipped: "Có lỗi",
+  resourcesIntro: "Tài liệu miễn phí chính thức. Đây là chuẩn sát đề thật nhất, hãy dùng song song với app.",
+};
