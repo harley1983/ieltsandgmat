@@ -1,52 +1,22 @@
 @import "tailwindcss";
+@import "./theme.css";
 
-:root {
-  color-scheme: light dark;
-  --bg: light-dark(#ffffff, #14171a);
-  --surface: light-dark(#f2f5f4, #1d2226);
-  --ink: light-dark(#171b1d, #e9edee);
-  --muted: light-dark(#52605f, #a3b0b0);
-  --line: light-dark(#d8e0de, #333c41);
-  --accent: light-dark(#0b6e63, #4fd1bd);
-  --on-accent: light-dark(#ffffff, #08201d);
-  --accent-soft: light-dark(#e0f2ee, #12332f);
-  --good: light-dark(#18702c, #6fd487);
-  --bad: light-dark(#b3261e, #ff9a92);
-  --series-1: light-dark(#257de0, #338ced);
-  --series-2: light-dark(#f47230, #e76624);
-}
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+body { background: var(--cream); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; }
+::selection { background: var(--yellow); color: var(--on-tint); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-@theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-good: var(--good);
-  --color-bad: var(--bad);
-  --color-series-1: var(--series-1);
-  --color-series-2: var(--series-2);
-}
-
-body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
-::selection { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-
+/* Controls of the screens that are not restyled yet (Practice, Writing, Mistakes, Settings, question screen). */
 @layer components {
   .btn, .btn-secondary, .btn-quiet { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 10px; padding: 0 16px; font-weight: 600; cursor: pointer; }
-  .btn { background: var(--accent); color: var(--on-accent); }
-  .btn-secondary { border: 1px solid var(--line); }
-  .btn-secondary:hover, .btn-quiet:hover { background: var(--surface); }
-  .btn-quiet { color: var(--accent); padding: 0 10px; }
+  .btn { background: var(--blue); color: var(--on-blue); }
+  .btn-secondary { border: 1px solid var(--edge); }
+  .btn-secondary:hover, .btn-quiet:hover { background: var(--paper); }
+  .btn-quiet { color: var(--blue); padding: 0 10px; }
   .btn:hover { filter: brightness(1.08); }
   .btn:disabled, .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
-  .field { display: block; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px 12px; font-size: 16px; caret-color: var(--accent); }
-  .choice { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
-  .choice:hover { background: var(--surface); }
-  .choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
-  .choice:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .field { display: block; width: 100%; min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; background: var(--paper); padding: 10px 12px; font-size: 16px; caret-color: var(--blue); }
+  .choice { min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+  .choice:hover { background: var(--paper); }
+  .choice:has(input:checked) { border-color: var(--blue); background: var(--lavender); box-shadow: 0 0 0 1px var(--blue); }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
 }
