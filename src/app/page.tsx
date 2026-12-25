@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
+import { Buddy } from "@/components/Buddy";
 import { DoneCheck } from "@/components/DoneCheck";
 import { useApp } from "@/components/Shell";
 import { TodaySkeleton } from "@/components/TodaySkeleton";
 import { Button, Card, Pill, StatCard, StatGroup, Tag } from "@/components/ui";
+import { badges, mood, progress, XP } from "@/lib/game";
 import { dailyPlan, dayKey, daysUntil, streak, type PlanTask } from "@/lib/plan";
 import { bandFromAccuracy, estimateGmat, roundBand, taskBand, writingBand } from "@/lib/scoring";
 import { db, type Attempt, type Essay } from "@/lib/store";
@@ -54,7 +56,9 @@ export default function Today() {
   const tasks = dailyPlan(settings, now);
   const hasDiagnostic = attempts.some((a) => a.exam === "gmat");
   const days = streak([...attempts, ...essays].map((x) => x.day), now);
-  const cheer = t(days >= 7 ? "cheer7" : days >= 3 ? "cheer3" : days >= 1 ? "cheer1" : "cheer0").replace("{n}", String(days));
+  const game = progress(attempts, essays, today);
+  const quests = tasks.filter((task) => task.kind !== "review");
+  const catMood = mood(quests.filter(done).length, quests.length, game.todayXp > 0, days);
 
   // Display only: change in accuracy between the last 7 days and the 7 before.
   const accuracy = (from: number, to: number) => {
@@ -72,6 +76,19 @@ export default function Today() {
       <section className="space-y-4">
         <h1 className="nb-display text-4xl"><span className="box-decoration-clone rounded-lg bg-yellow px-2 text-on-tint">{t("plan")}</span></h1>
 
+        <Buddy mood={catMood} message={t(catMood)} />
+
+        <Card className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="nb-display text-2xl">{t("level")} {game.level}</span>
+            <Pill tone="yellow">⚡ {game.todayXp} {t("xpToday")}</Pill>
+          </div>
+          <div className="h-5 overflow-hidden rounded-full border-2 border-edge bg-lavender" role="progressbar" aria-label={`${t("level")} ${game.level}`} aria-valuenow={game.into} aria-valuemin={0} aria-valuemax={game.needed}>
+            <div className="h-full bg-blue transition-[width] duration-700 motion-reduce:transition-none" style={{ width: `${(game.into / game.needed) * 100}%` }} />
+          </div>
+          <p className="nb-label">{game.into} / {game.needed} XP</p>
+        </Card>
+
         <StatGroup>
           {(["ielts", "gmat"] as const).map((e) => (
             <StatCard key={e} label={`${e.toUpperCase()} · ${daysUntil(settings.examDates[e], now) < 0 ? t("passed") : t("daysLeft")}`} value={left(settings.examDates[e])} />
@@ -81,7 +98,6 @@ export default function Today() {
             {trend !== null && <Pill tone={trend >= 0 ? "mint" : "pink"}>{trend >= 0 ? "+" : ""}{trend}% <span className="sr-only">{t("accuracy7")}</span></Pill>}
           </StatCard>
         </StatGroup>
-        <p className="font-semibold">{cheer}</p>
 
         {!hasDiagnostic && (
           <Card className="space-y-3 bg-lavender!">
@@ -94,6 +110,7 @@ export default function Today() {
           </Card>
         )}
 
+        <h2 className="nb-display text-2xl">{t("quest")}</h2>
         <ul className="space-y-3">
           {tasks.map((task) => (
             <li key={task.kind}>
@@ -103,12 +120,26 @@ export default function Today() {
                   <Tag kind={exam(task)} />
                   <span className="font-bold">{t(task.kind)}</span>
                 </span>
+                {task.kind !== "review" && !done(task) && <span className="nb-label hidden sm:inline">⚡ +{task.kind.startsWith("writing") ? XP.essay : XP.correct}</span>}
                 <Pill tone={done(task) ? "mint" : "paper"}>{done(task) ? t("done") : `${task.minutes} ${t("min")}`}</Pill>
               </Link>
             </li>
           ))}
         </ul>
       </section>
+
+      <Card className="space-y-3">
+        <h2 className="nb-display text-2xl">{t("badges")}</h2>
+        <ul className="flex flex-wrap gap-3">
+          {badges(attempts, essays, days).map((b) => (
+            <li key={b.id} className={`flex w-20 flex-col items-center gap-1 text-center text-xs font-semibold ${b.earned ? "" : "text-muted"}`}>
+              <span aria-hidden className={`grid size-14 place-items-center rounded-full border-[2.5px] border-edge text-2xl ${b.earned ? "bg-yellow shadow-small" : "bg-surface opacity-40 grayscale"}`}>{b.earned ? b.icon : "🔒"}</span>
+              {t(`badge_${b.id}`)}
+              <span className="sr-only">{b.earned ? "✓" : "🔒"}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       <Card className="space-y-3">
         <h2 className="nb-display text-2xl">{t("estimates")}</h2>

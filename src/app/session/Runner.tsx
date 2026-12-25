@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnswerInput, correctResponse, describeAnswer } from "@/components/Answer";
+import { Mascot } from "@/components/Mascot";
 import { Material } from "@/components/Material";
 import { useApp } from "@/components/Shell";
 import type { Bank, Question, Section } from "@/lib/schema";
@@ -184,6 +185,10 @@ function Results({ bank, questions, session, onAgain }: { bank: Bank; questions:
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">{t("results")}: {right} / {questions.length} {t("correctOf")}</h1>
+      <div className="flex items-center gap-3">
+        <Mascot mood={right / questions.length >= 0.8 ? "party" : right / questions.length >= 0.5 ? "happy" : "ready"} className="nb-pop size-24 shrink-0 text-ink" />
+        <p className="nb-card min-w-0 p-3 font-semibold">{t(right / questions.length >= 0.8 ? "resultGreat" : right / questions.length >= 0.5 ? "resultOk" : "resultLow")}</p>
+      </div>
       <ol className="space-y-6">
         {questions.map((q, i) => {
           const response = session.responses[q.id] ?? "";

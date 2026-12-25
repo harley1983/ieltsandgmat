@@ -2,7 +2,12 @@
 
 Daily practice for both exams. Answers are saved in the browser on the device you use.
 
-## Run
+## On the web and iPhone
+
+Import the repository into Vercel and deploy; no settings or keys are needed. On iPhone, open the site in Safari,
+tap Share, then **Add to Home Screen**. Practice is saved on each device separately.
+
+## Run locally
 
 Needs Node 22 or later.
 

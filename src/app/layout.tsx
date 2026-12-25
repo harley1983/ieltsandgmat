@@ -7,8 +7,15 @@ const sans = Space_Grotesk({ subsets: ["latin", "vietnamese"], variable: "--font
 const display = Baloo_2({ subsets: ["latin", "vietnamese"], variable: "--font-baloo" });
 const mono = JetBrains_Mono({ subsets: ["latin", "vietnamese"], variable: "--font-jetbrains-mono" });
 
-export const metadata: Metadata = { title: "Exam Practice: GMAT and IELTS", description: "Daily GMAT and IELTS Academic practice" };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const metadata: Metadata = {
+  title: "Exam Practice: GMAT and IELTS",
+  description: "Daily GMAT and IELTS Academic practice",
+  appleWebApp: { capable: true, title: "Mochi Exam", statusBarStyle: "default" },
+};
+export const viewport: Viewport = {
+  width: "device-width", initialScale: 1, viewportFit: "cover",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f0e8" }, { media: "(prefers-color-scheme: dark)", color: "#1e1d1a" }],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

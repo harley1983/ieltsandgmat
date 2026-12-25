@@ -27,7 +27,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   if (!settings) return <main className="mx-auto w-full max-w-4xl px-4 pt-20"><TodaySkeleton /></main>;
   return (
     <Ctx.Provider value={{ t, settings }}>
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4">
+      <header className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 pt-[calc(16px+env(safe-area-inset-top))] pb-4">
         <Link href="/" aria-label={t("app")} className="nb-display flex min-w-0 items-center gap-2 text-2xl">
           <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-xl border-[2.5px] border-edge bg-yellow shadow-small"><svg viewBox="0 0 24 24" className="size-6 text-on-tint" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg></span>
           <span className="truncate md:hidden xl:inline">{t("app")}</span>
