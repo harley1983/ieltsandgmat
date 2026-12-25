@@ -1,0 +1,128 @@
+{
+  "passages": {
+    "i-r-gardens": {
+      "title": "Gardens that drink the rain",
+      "text": "A rain garden is a shallow planted hollow that collects water running off roofs, roads and car parks. Instead of rushing into drains, the water gathers in the hollow and soaks slowly into the ground, usually within a day or two. The idea is modest, but it answers a problem that has grown with cities: hard surfaces allow almost no rain to sink in, so heavy storms send large volumes of water into pipes that were built for smaller towns.\n\nThe plants are chosen for their ability to survive both flooding and drought. Their roots open channels in the soil, which helps water to drain, and they take up some of the nutrients carried off streets and lawns. A layer of sandy soil beneath them traps particles and, with them, a portion of the metals that wash off vehicles.\n\nResidents often worry that a rain garden will breed mosquitoes. In fact, mosquitoes need standing water for about a week to complete their development, so a garden that empties within two days gives them no opportunity. Failures do occur, but they are usually caused by building on heavy clay without first testing how quickly the ground drains.\n\nCost is a more open question. A single rain garden is cheap compared with replacing a drain, yet it must be weeded and cleared of litter, particularly in its first two years. Where a city relies on volunteers for this work, enthusiasm has sometimes faded once the novelty has passed. Several councils now include maintenance in the budget from the beginning, on the grounds that a neglected garden soon becomes an argument against building the next one."
+    },
+    "i-r-night": {
+      "title": "The return of the night train",
+      "text": "For much of the late twentieth century, sleeper trains in Europe seemed to be disappearing. Low-cost airlines offered to carry passengers across the continent in two hours, often for less than the price of a railway couchette, and many overnight routes were withdrawn because they could not cover their costs.\n\nInterest has since revived. Some travellers want to reduce the emissions from their journeys, and others value the chance to arrive in a city centre in the morning without paying for a hotel. Austria's national railway was among the first to expand its night services while other operators were still cutting theirs.\n\nThe economics remain difficult. A sleeping car carries far fewer people than an ordinary carriage, and it usually makes only one paying journey in twenty-four hours. Crossing borders adds complications, since trains may need different locomotives or signalling equipment in each country. Suitable carriages are also scarce: many of those still running are decades old, and new ones take years to design and deliver. Supporters argue that the comparison with air travel is unfair while aviation fuel on international flights is largely untaxed. Critics reply that public money would move more people if it were spent on daytime services."
+    },
+    "i-l-library": {
+      "title": "Section 1: Joining a community library",
+      "audio": "Good morning, Riverside Community Library. How can I help?\nHello. I've just moved to the area and I'd like to join.\nOf course. Can I take your surname?\nIt's Hartwell. H, A, R, T, W, E, double L.\nThank you. And your address?\nForty-two Mill Lane.\nLovely. Membership is free for residents, but you'll need to bring one document that shows your address, such as a utility bill. A driving licence is fine too.\nI'll bring a bill. How many books can I borrow?\nUp to eight at a time. It used to be six, but we raised the limit this year.\nAnd for how long?\nThree weeks. You can renew them online twice, unless somebody else has reserved them.\nWhat happens if they're late?\nThere's a small charge of twenty pence a day for each book.\nDo you have somewhere quiet to study?\nYes, the study room is on the second floor. It's open until eight on Thursdays. On other weekdays it closes at six.\nThat's useful. Is there anything for children? My daughter is five.\nWe have story time every Saturday at half past ten. There's no need to book."
+    },
+    "i-l-garden": {
+      "title": "Section 2: Volunteering at a city garden",
+      "audio": "Welcome, everyone, and thank you for offering to help at Northfield City Garden. Before we walk round, a few practical points. The garden was created in 2015 on the site of an old bus depot, which is why some of the ground is still paved. Our volunteers meet on Wednesday and Sunday mornings. Please sign in at the green shed, not at the front office, because the office is often locked at weekends. Tools are provided, but you should bring your own gloves. We ask everyone to wear closed shoes, even in summer. The vegetables we grow are not sold. Most of them go to a food bank two streets away, and volunteers may take home a small share. This season our biggest job is the pond. It has filled with leaves, and we want to clear it before the frogs return in early spring. If you are interested in training, we run a free composting course on the first Saturday of each month. Places are limited to twelve, so add your name to the list in the shed. Finally, if it rains heavily, we don't cancel. We move into the greenhouse and work on seedlings instead."
+    },
+    "i-w-study": {
+      "title": "Hours of study per week",
+      "figure": {
+        "kind": "bar",
+        "columns": ["Activity", "2015", "2025"],
+        "rows": [["Classes", 16, 12], ["Independent reading", 11, 7], ["Online learning", 3, 10], ["Group work", 4, 6]]
+      }
+    },
+    "i-w-energy": {
+      "title": "Electricity generation by source (%)",
+      "figure": {
+        "kind": "table",
+        "columns": ["Source", "2000", "2010", "2020"],
+        "rows": [["Coal", 58, 47, 31], ["Natural gas", 14, 22, 27], ["Hydro", 18, 17, 16], ["Wind and solar", 1, 5, 19], ["Other", 9, 9, 7]]
+      }
+    }
+  },
+  "questions": [
+    {"id": "i-r-01", "exam": "ielts", "section": "reading", "topic": "True/False/Not Given", "type": "single", "difficulty": 2, "passageId": "i-r-gardens",
+     "prompt": "Water collected in a rain garden normally soaks away within two days.", "options": ["True", "False", "Not Given"], "answer": "A",
+     "explanation": "Paragraph 1 says the water soaks into the ground \"usually within a day or two\", which matches \"normally within two days\"."},
+    {"id": "i-r-02", "exam": "ielts", "section": "reading", "topic": "True/False/Not Given", "type": "single", "difficulty": 3, "passageId": "i-r-gardens",
+     "prompt": "The drains in many cities were designed for places smaller than the ones they now serve.", "options": ["True", "False", "Not Given"], "answer": "A",
+     "explanation": "\"Pipes that were built for smaller towns\" now receive large volumes of water. The statement paraphrases that phrase."},
+    {"id": "i-r-03", "exam": "ielts", "section": "reading", "topic": "True/False/Not Given", "type": "single", "difficulty": 4, "passageId": "i-r-gardens",
+     "prompt": "The sandy layer removes all of the metals that wash off vehicles.", "options": ["True", "False", "Not Given"], "answer": "B",
+     "explanation": "The passage says it traps \"a portion\" of the metals. \"All\" contradicts \"a portion\", so the answer is False and not Not Given."},
+    {"id": "i-r-04", "exam": "ielts", "section": "reading", "topic": "True/False/Not Given", "type": "single", "difficulty": 4, "passageId": "i-r-gardens",
+     "prompt": "Rain gardens are more popular with residents in wealthy districts than in poorer ones.", "options": ["True", "False", "Not Given"], "answer": "C",
+     "explanation": "The passage discusses residents' worries and volunteers, but never compares districts. Nothing confirms or contradicts the statement."},
+    {"id": "i-r-05", "exam": "ielts", "section": "reading", "topic": "Sentence completion", "type": "text", "difficulty": 3, "passageId": "i-r-gardens",
+     "prompt": "Complete the sentence with ONE WORD from the passage.\nThe plants' ______ create channels that help water to drain.", "answer": "roots",
+     "explanation": "Paragraph 2: \"Their roots open channels in the soil\". The question paraphrases \"open\" as \"create\"."},
+    {"id": "i-r-06", "exam": "ielts", "section": "reading", "topic": "Sentence completion", "type": "text", "difficulty": 4, "passageId": "i-r-gardens",
+     "prompt": "Complete the sentence with ONE WORD from the passage.\nRain gardens that fail have often been built on heavy ______ without a drainage test.", "answer": "clay",
+     "explanation": "Paragraph 3 says failures are usually caused by \"building on heavy clay without first testing how quickly the ground drains\"."},
+    {"id": "i-r-07", "exam": "ielts", "section": "reading", "topic": "Multiple choice", "type": "single", "difficulty": 3, "passageId": "i-r-gardens",
+     "prompt": "Why do several councils now budget for maintenance from the start?",
+     "options": ["Volunteers have asked to be paid.", "Poorly kept gardens damage support for future ones.", "Litter stops the plants from taking up nutrients.", "Replacing drains has become cheaper."], "answer": "B",
+     "explanation": "The last sentence says \"a neglected garden soon becomes an argument against building the next one\". The other options are not stated."},
+    {"id": "i-r-08", "exam": "ielts", "section": "reading", "topic": "True/False/Not Given", "type": "single", "difficulty": 2, "passageId": "i-r-night",
+     "prompt": "Some overnight routes were closed because they lost money.", "options": ["True", "False", "Not Given"], "answer": "A",
+     "explanation": "Routes were withdrawn \"because they could not cover their costs\", which means they lost money."},
+    {"id": "i-r-09", "exam": "ielts", "section": "reading", "topic": "True/False/Not Given", "type": "single", "difficulty": 3, "passageId": "i-r-night",
+     "prompt": "Austria's national railway expanded night services only after other operators had done so.", "options": ["True", "False", "Not Given"], "answer": "B",
+     "explanation": "It was \"among the first to expand\" while others \"were still cutting theirs\", which is the opposite."},
+    {"id": "i-r-10", "exam": "ielts", "section": "reading", "topic": "True/False/Not Given", "type": "single", "difficulty": 4, "passageId": "i-r-night",
+     "prompt": "Most night train passengers are travelling for business.", "options": ["True", "False", "Not Given"], "answer": "C",
+     "explanation": "The passage gives reasons for travelling, but nothing about the share of business travellers."},
+    {"id": "i-r-11", "exam": "ielts", "section": "reading", "topic": "Sentence completion", "type": "text", "difficulty": 3, "passageId": "i-r-night",
+     "prompt": "Complete the sentence with ONE WORD from the passage.\nTravellers who arrive in the morning can avoid the cost of a ______.", "answer": "hotel",
+     "explanation": "Paragraph 2: \"arrive in a city centre in the morning without paying for a hotel\"."},
+    {"id": "i-r-12", "exam": "ielts", "section": "reading", "topic": "Multiple choice", "type": "single", "difficulty": 4, "passageId": "i-r-night",
+     "prompt": "Which of the following is given as a reason that night trains are expensive to run?",
+     "options": ["Sleeping cars are used for only one paying journey a day.", "Passengers expect low fares.", "Fuel for trains is heavily taxed.", "Staff must be hired in every country."], "answer": "A",
+     "explanation": "Paragraph 3: a sleeping car \"usually makes only one paying journey in twenty-four hours\". Tax is mentioned only for aviation fuel."},
+    {"id": "i-r-13", "exam": "ielts", "section": "reading", "topic": "Matching views", "type": "single", "difficulty": 5, "passageId": "i-r-night",
+     "prompt": "Who believes that public funds would benefit more travellers if spent elsewhere?",
+     "options": ["Supporters of night trains", "Critics of night trains", "Austria's national railway", "Low-cost airlines"], "answer": "B",
+     "explanation": "\"Critics reply that public money would move more people if it were spent on daytime services.\""},
+
+    {"id": "i-l-01", "exam": "ielts", "section": "listening", "topic": "Form completion", "type": "text", "difficulty": 2, "passageId": "i-l-library",
+     "prompt": "Surname: ______", "answer": "Hartwell", "explanation": "The caller spells it: H, A, R, T, W, E, double L. Listen for \"double\" before a letter."},
+    {"id": "i-l-02", "exam": "ielts", "section": "listening", "topic": "Form completion", "type": "text", "difficulty": 2, "passageId": "i-l-library",
+     "prompt": "Address: 42 ______ Lane", "answer": "Mill", "explanation": "The caller says \"Forty-two Mill Lane\"."},
+    {"id": "i-l-03", "exam": "ielts", "section": "listening", "topic": "Form completion", "type": "text", "difficulty": 3, "passageId": "i-l-library",
+     "prompt": "Maximum number of books at one time: ______", "answer": "8", "accept": ["eight"], "explanation": "\"Up to eight at a time.\" Six is the old limit, a typical distractor."},
+    {"id": "i-l-04", "exam": "ielts", "section": "listening", "topic": "Form completion", "type": "text", "difficulty": 3, "passageId": "i-l-library",
+     "prompt": "Late charge per book per day: ______ pence", "answer": "20", "accept": ["twenty"], "explanation": "\"Twenty pence a day for each book.\""},
+    {"id": "i-l-05", "exam": "ielts", "section": "listening", "topic": "Multiple choice", "type": "single", "difficulty": 3, "passageId": "i-l-library",
+     "prompt": "On which day does the study room stay open late?", "options": ["Tuesday", "Thursday", "Saturday"], "answer": "B",
+     "explanation": "It is open until eight on Thursdays and closes at six on other weekdays. Saturday is mentioned for story time."},
+    {"id": "i-l-06", "exam": "ielts", "section": "listening", "topic": "Note completion", "type": "text", "difficulty": 3, "passageId": "i-l-library",
+     "prompt": "The study room is on the ______ floor.", "answer": "second", "accept": ["2nd"], "explanation": "\"The study room is on the second floor.\""},
+    {"id": "i-l-07", "exam": "ielts", "section": "listening", "topic": "Note completion", "type": "text", "difficulty": 3, "passageId": "i-l-garden",
+     "prompt": "The garden was built on the site of an old bus ______.", "answer": "depot", "explanation": "\"On the site of an old bus depot.\""},
+    {"id": "i-l-08", "exam": "ielts", "section": "listening", "topic": "Multiple choice", "type": "single", "difficulty": 3, "passageId": "i-l-garden",
+     "prompt": "Where should volunteers sign in?", "options": ["At the front office", "At the green shed", "At the greenhouse"], "answer": "B",
+     "explanation": "\"Sign in at the green shed, not at the front office.\" The rejected option is said aloud to distract you."},
+    {"id": "i-l-09", "exam": "ielts", "section": "listening", "topic": "Note completion", "type": "text", "difficulty": 3, "passageId": "i-l-garden",
+     "prompt": "Volunteers need to bring their own ______.", "answer": "gloves", "explanation": "\"Tools are provided, but you should bring your own gloves.\""},
+    {"id": "i-l-10", "exam": "ielts", "section": "listening", "topic": "Multiple choice", "type": "single", "difficulty": 4, "passageId": "i-l-garden",
+     "prompt": "What happens to most of the vegetables?", "options": ["They are sold at a market.", "They are given to a food bank.", "They are taken home by volunteers."], "answer": "B",
+     "explanation": "Most go to a food bank. Volunteers take only \"a small share\"."},
+    {"id": "i-l-11", "exam": "ielts", "section": "listening", "topic": "Note completion", "type": "text", "difficulty": 3, "passageId": "i-l-garden",
+     "prompt": "The biggest job this season is clearing the ______.", "answer": "pond", "explanation": "\"Our biggest job is the pond.\""},
+    {"id": "i-l-12", "exam": "ielts", "section": "listening", "topic": "Note completion", "type": "text", "difficulty": 4, "passageId": "i-l-garden",
+     "prompt": "Number of places on each composting course: ______", "answer": "12", "accept": ["twelve"], "explanation": "\"Places are limited to twelve.\""},
+    {"id": "i-l-13", "exam": "ielts", "section": "listening", "topic": "Multiple choice", "type": "single", "difficulty": 4, "passageId": "i-l-garden",
+     "prompt": "What do volunteers do if it rains heavily?", "options": ["They go home.", "They clear the pond.", "They work on seedlings indoors."], "answer": "C",
+     "explanation": "\"We move into the greenhouse and work on seedlings instead.\""},
+
+    {"id": "i-w-01", "exam": "ielts", "section": "writing", "topic": "Task 1: bar chart", "type": "essay", "difficulty": 3, "passageId": "i-w-study", "task": 1,
+     "prompt": "The chart shows the average number of hours per week that students at one university spent on four study activities in 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+     "answer": "",
+     "explanation": "Plan: (1) paraphrase the task; (2) an overview of the two big trends, online learning up sharply while classes and reading fell; (3) detail on the two falls; (4) detail on the two rises.\n\nModel answer: The bar chart compares how many hours a week students at a particular university devoted to four kinds of study in 2015 and in 2025.\n\nOverall, the balance shifted towards online and collaborative study, while time in classes and on independent reading declined. Although classes remained the largest activity, online learning moved from last place to second.\n\nIn 2015 students attended 16 hours of classes and read independently for 11 hours, far more than they spent on either of the other activities. Ten years later, both figures had fallen by four hours, to 12 and 7 respectively.\n\nBy contrast, online learning more than tripled, rising from just 3 hours to 10. Group work also grew, though much more modestly, from 4 to 6 hours. As a result, the gap between classes and online learning narrowed from 13 hours to only 2. The total time spent on the four activities hardly changed, increasing from 34 to 35 hours."},
+    {"id": "i-w-02", "exam": "ielts", "section": "writing", "topic": "Task 1: table", "type": "essay", "difficulty": 4, "passageId": "i-w-energy", "task": 1,
+     "prompt": "The table shows how one country generated its electricity in 2000, 2010 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+     "answer": "",
+     "explanation": "Plan: overview first (coal fell, gas and wind/solar rose, hydro almost flat), then group the sources that changed most, then those that changed little. Do not list every cell.\n\nModel answer: The table illustrates the proportion of a country's electricity that came from different sources in three years over two decades.\n\nOverall, there was a clear move away from coal towards natural gas and, above all, wind and solar power. The contributions of hydroelectricity and other sources changed relatively little.\n\nCoal was by far the dominant source in 2000, providing 58% of all electricity. Its share then dropped to 47% in 2010 and to 31% in 2020, although it was still the largest single source. Over the same period, natural gas almost doubled, from 14% to 27%.\n\nThe most dramatic growth was in wind and solar, which accounted for only 1% in 2000 but 19% by 2020, overtaking hydroelectricity. Hydro slipped gradually from 18% to 16%, while the remaining sources stayed at 9% for the first ten years before falling to 7%. By 2020, therefore, the country relied on a noticeably more varied mix of energy than it had twenty years earlier."},
+    {"id": "i-w-03", "exam": "ielts", "section": "writing", "topic": "Task 2: opinion", "type": "essay", "difficulty": 4, "task": 2,
+     "prompt": "Some people believe that universities should teach only subjects that lead directly to employment.\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+     "answer": "",
+     "explanation": "Plan: state one clear position in the introduction and keep it. Two body paragraphs, one reason each, each with an explanation and an example. Concede the other side in one or two sentences.\n\nModel answer: It is sometimes argued that a university course is worthwhile only if it leads straight to a job. While I accept that graduates need to earn a living, I largely disagree that institutions should restrict themselves to such subjects.\n\nThe first problem is that nobody can say reliably which skills employers will want in twenty years. A degree designed around today's vacancies may be out of date before its holders are thirty. Subjects such as mathematics, history or philosophy do not point to one particular occupation, yet they train people to weigh evidence, construct an argument and learn unfamiliar material. These abilities travel from one career to another. A history graduate who moves into public relations, for instance, may draw every day on the habit of checking sources and writing clearly.\n\nSecondly, universities serve society as well as individuals. Research that appears to have no practical use can later prove valuable, and the study of languages, literature and the arts helps a country to understand itself and its neighbours. If only immediately profitable subjects survived, this knowledge would be left to the few who could afford to pursue it privately, which seems both unfair and shortsighted.\n\nThose who favour vocational education are right that students often pay large fees and deserve a realistic prospect of work. The sensible response, however, is to add practical experience to academic courses, through internships or projects with local organisations, instead of abolishing the courses themselves.\n\nIn conclusion, employment is one important purpose of higher education but not the only one. Universities should offer a broad range of subjects and make sure that every student, whatever the discipline, leaves with skills that can be put to use."},
+    {"id": "i-w-04", "exam": "ielts", "section": "writing", "topic": "Task 2: discuss both views", "type": "essay", "difficulty": 4, "task": 2,
+     "prompt": "Some people think that working from home benefits employees, while others think it harms them.\n\nDiscuss both views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+     "answer": "",
+     "explanation": "Plan: introduction with your opinion; one paragraph for each view, developed fairly; a short paragraph or conclusion that says which you find stronger and under what condition.\n\nModel answer: Remote work has become ordinary in many professions, and opinions differ about whether it is good for those who do it. Although it carries real risks, I believe that most employees gain from it, provided that it is not the only way they work.\n\nThose who welcome it point first to time. A worker who no longer commutes may recover one or two hours a day, which can be spent sleeping, exercising or caring for children. Home can also be a better place for tasks that require concentration, since there are fewer casual interruptions than in an open office. For people who live far from a city centre, or who have a disability that makes travel tiring, remote work may open jobs that were previously out of reach.\n\nOthers argue that these advantages are bought at a price. When the kitchen table becomes a desk, the working day can easily stretch into the evening. Newer employees also lose the chance to learn by watching experienced colleagues, and they may be overlooked when promotions are decided. In addition, someone who lives alone can go for days without a proper conversation, which may affect both mood and motivation.\n\nIn my view, both descriptions are accurate, but the drawbacks are easier to remedy than the benefits are to replace. A company can fix two or three shared days each week, set clear hours after which messages wait until morning, and give every new recruit a mentor. An arrangement of this kind keeps most of the freedom of home working while protecting the relationships on which careers depend."}
+  ]
+}

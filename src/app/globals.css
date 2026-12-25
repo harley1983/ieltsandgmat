@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+body { background: var(--cream); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; }
+::selection { background: var(--yellow); color: var(--on-tint); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Controls of the screens that are not restyled yet (Practice, Writing, Mistakes, Settings, question screen). */
+@layer components {
+  .btn, .btn-secondary, .btn-quiet { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 10px; padding: 0 16px; font-weight: 600; cursor: pointer; }
+  .btn { background: var(--blue); color: var(--on-blue); }
+  .btn-secondary { border: 1px solid var(--edge); }
+  .btn-secondary:hover, .btn-quiet:hover { background: var(--paper); }
+  .btn-quiet { color: var(--blue); padding: 0 10px; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled, .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .field { display: block; width: 100%; min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; background: var(--paper); padding: 10px 12px; font-size: 16px; caret-color: var(--blue); }
+  .choice { min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+  .choice:hover { background: var(--paper); }
+  .choice:has(input:checked) { border-color: var(--blue); background: var(--lavender); box-shadow: 0 0 0 1px var(--blue); }
+  .choice:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+}
