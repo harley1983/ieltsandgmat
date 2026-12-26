@@ -19,6 +19,8 @@ const ICONS = {
   home: ["...x...", "..xxx..", ".xxxxx.", "xxxxxxx", ".x...x.", ".x.x.x.", ".xxxxx."],
   target: ["..xxx..", ".x...x.", "x..x..x", "x.xxx.x", "x..x..x", ".x...x.", "..xxx.."],
   loop: ["..xxxx.", ".x....x", "xxx...x", ".x....x", "......x", ".x...x.", "..xxx.."],
+  check: [".......", "......x", ".....xx", "x...xx.", "xx.xx..", ".xxx...", "..x...."],
+  cross: ["xx...xx", "xxx.xxx", ".xxxxx.", "..xxx..", ".xxxxx.", "xxx.xxx", "xx...xx"],
   sliders: [".x.....", "xxxxxxx", ".x.....", ".......", ".....x.", "xxxxxxx", ".....x."],
 } satisfies Record<string, string[]>;
 export type IconName = keyof typeof ICONS;

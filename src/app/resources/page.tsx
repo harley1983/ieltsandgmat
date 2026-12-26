@@ -1,5 +1,6 @@
 "use client";
 import { useApp } from "@/components/Shell";
+import { PageTitle, Win } from "@/components/ui";
 
 const LINKS: [string, [string, string][]][] = [
   ["GMAT", [
@@ -17,12 +18,12 @@ const LINKS: [string, [string, string][]][] = [
 export default function Resources() {
   const { t } = useApp();
   return (
-    <div className="space-y-6">
-      <div><h1 className="text-2xl font-semibold">{t("resources")}</h1><p className="text-muted">{t("resourcesIntro")}</p></div>
+    <div className="space-y-8">
+      <PageTitle title={t("resources")} face="(づ ᴗ _ᴗ)づ">{t("resourcesIntro")}</PageTitle>
       {LINKS.map(([exam, links]) => (
-        <section key={exam}><h2 className="font-semibold">{exam}</h2>
-          <ul className="divide-y divide-line">{links.map(([label, href]) => <li key={href}><a className="block py-3 text-accent underline" href={href} target="_blank" rel="noreferrer">{label}</a></li>)}</ul>
-        </section>
+        <section key={exam}><Win file={exam === "GMAT" ? "gmat.url" : "ielts.url"} className="p-0!"><h2 className="sr-only">{exam}</h2>
+          <ul className="row-list">{links.map(([label, href]) => <li key={href}><a className="row-link text-accent underline" href={href} target="_blank" rel="noreferrer">{label}</a></li>)}</ul>
+        </Win></section>
       ))}
     </div>
   );

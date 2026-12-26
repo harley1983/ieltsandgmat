@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useApp } from "@/components/Shell";
+import { Heading, PageTitle, Win } from "@/components/ui";
 
 type Guide = { title: string; facts: string; types: [string, string, string][] };
 const GUIDE: Record<"en" | "vi", { intro: string; rules: string[]; sections: Guide[] }> = {
@@ -45,14 +46,14 @@ export default function Learn() {
   const g = GUIDE[settings.lang];
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("learn")}</h1>
-      <p className="max-w-[68ch]">{g.intro}</p>
-      <ul className="list-disc space-y-1 pl-5">{g.rules.map((r) => <li key={r}>{r}</li>)}</ul>
+      <PageTitle title={t("learn")} face="(｡•ᴗ•｡)" />
+      <Win file="rules.txt" className="space-y-3"><p className="max-w-[68ch]">{g.intro}</p>
+      <ul className="list-[square] space-y-1 pl-5">{g.rules.map((r) => <li key={r}>{r}</li>)}</ul></Win>
       {g.sections.map((s) => (
-        <section key={s.title} className="space-y-2">
-          <h2 className="text-lg font-semibold">{s.title}</h2><p className="text-muted">{s.facts}</p>
+        <section key={s.title} className="space-y-3">
+          <Heading>{s.title}</Heading><p className="text-muted">{s.facts}</p>
           {s.types.map(([name, what, how]) => (
-            <details key={name} className="border-t border-line"><summary className="cursor-pointer py-3 font-medium">{name}</summary><p>{what}</p><p className="py-2">{how}</p></details>
+            <details key={name} className="nb-card px-3"><summary className="cursor-pointer py-3 font-medium">{name}</summary><p>{what}</p><p className="py-2">{how}</p></details>
           ))}
         </section>
       ))}

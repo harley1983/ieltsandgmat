@@ -2,9 +2,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnswerInput, correctResponse, describeAnswer } from "@/components/Answer";
-import { Mascot } from "@/components/Mascot";
 import { Material } from "@/components/Material";
 import { useApp } from "@/components/Shell";
+import { Kao, PixelBar, PixelIcon } from "@/components/Pixel";
+import { TodaySkeleton } from "@/components/TodaySkeleton";
+import { Note, Win } from "@/components/ui";
 import type { Bank, Question, Section } from "@/lib/schema";
 import { isAnswered, isCorrect, pickNext, updateSkill } from "@/lib/scoring";
 import { db, loadBank, skillFrom, submitSession, type ActiveSession } from "@/lib/store";
@@ -85,9 +87,9 @@ export function Runner({ params }: { params: SessionParams }) {
     return () => clearInterval(timer);
   }, [running, save]);
 
-  if (!bank || session === undefined) return <p className="text-muted">…</p>;
+  if (!bank || session === undefined) return <TodaySkeleton />;
   if (session === null)
-    return <div className="space-y-4"><p>{t("noMistakes")}</p><Link className="btn" href="/">{t("home")}</Link></div>;
+    return <div className="space-y-6"><Note pose="empty">{t("noMistakes")} <Kao>(｡•ᴗ•｡)</Kao></Note><Link className="btn" href="/">{t("home")}</Link></div>;
 
   const byId = new Map(bank.questions.map((q) => [q.id, q]));
   const questions = session.ids.map((id) => byId.get(id)!);
@@ -126,13 +128,14 @@ export function Runner({ params }: { params: SessionParams }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold">{t(q.section)} · {t("question")} {session.index + 1} {t("of")} {session.size}</p>
+        <p className="nb-display text-2xl">{t(q.section)} · {t("question")} {session.index + 1} {t("of")} {session.size}</p>
         {session.secondsLeft !== null && (
           <p className={`tabular-nums ${session.secondsLeft < 60 ? "font-semibold text-bad" : "text-muted"}`} role="timer">
             {t("timeLeft")} {clock(session.secondsLeft)}
           </p>
         )}
       </div>
+      <PixelBar role="progressbar" aria-label={t("question")} aria-valuenow={session.index + 1} aria-valuemin={1} aria-valuemax={session.size} value={session.index + 1} max={session.size} blocks={session.size} />
       {resumed && (
         <p className="flex flex-wrap items-center gap-3 text-sm text-muted">{t("resume")}
           <button className="btn-quiet" onClick={() => void start(bank, true)}>{t("discard")}</button></p>
@@ -145,8 +148,9 @@ export function Runner({ params }: { params: SessionParams }) {
             {questions.map((x, i) => (
               <li key={x.id}>
                 <button className="choice w-full justify-center text-center" disabled={timeUp} onClick={() => { setReviewing(false); go(i); }}>
-                  {i + 1}{session.flags.includes(x.id) ? " ⚑" : ""}
-                  <span className="block text-xs text-muted">{isAnswered(x, session.responses[x.id]) ? "✓" : "–"}</span>
+                  <span className="flex items-center justify-center gap-1">{i + 1}{session.flags.includes(x.id) && <PixelIcon name="flag" className="size-3" />}</span>
+                  <span className="flex h-4 items-center justify-center text-xs">{isAnswered(x, session.responses[x.id]) ? <PixelIcon name="check" className="size-3" /> : "–"}</span>
+                  <span className="sr-only">{session.flags.includes(x.id) ? t("flagged") : ""}</span>
                 </button>
               </li>
             ))}
@@ -159,14 +163,14 @@ export function Runner({ params }: { params: SessionParams }) {
         </div>
       ) : (
         <>
-          {passage && <div className="rounded-xl bg-surface p-4"><Material key={q.passageId} passage={passage} /></div>}
-          <p className="max-w-[68ch] whitespace-pre-line">{q.prompt}</p>
+          {passage && <Win file="passage.txt"><Material key={q.passageId} passage={passage} /></Win>}
+          <p className="max-w-[68ch] whitespace-pre-line font-medium">{q.prompt}</p>
           <AnswerInput q={q} value={response} onChange={(v) => save({ ...ref.current!, responses: { ...ref.current!.responses, [q.id]: v } })} />
           <div className="flex flex-wrap justify-between gap-3">
             <button className="btn-secondary" disabled={session.index === 0} onClick={() => go(session.index - 1)}>{t("prev")}</button>
             <button className="btn-quiet" aria-pressed={session.flags.includes(q.id)}
               onClick={() => save({ ...session, flags: session.flags.includes(q.id) ? session.flags.filter((f) => f !== q.id) : [...session.flags, q.id] })}>
-              {session.flags.includes(q.id) ? `⚑ ${t("flagged")}` : t("flag")}
+              <PixelIcon name="flag" className="size-4" />{session.flags.includes(q.id) ? t("flagged") : t("flag")}
             </button>
             {last
               ? <button className="btn" onClick={() => setReviewing(true)}>{t("reviewAnswers")}</button>
@@ -184,11 +188,10 @@ function Results({ bank, questions, session, onAgain }: { bank: Bank; questions:
   const shown = new Set<string>();
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t("results")}: {right} / {questions.length} {t("correctOf")}</h1>
-      <div className="flex items-center gap-3">
-        <Mascot mood={right / questions.length >= 0.8 ? "party" : right / questions.length >= 0.5 ? "happy" : "ready"} className="nb-pop size-24 shrink-0 text-ink" />
-        <p className="nb-card min-w-0 p-3 font-semibold">{t(right / questions.length >= 0.8 ? "resultGreat" : right / questions.length >= 0.5 ? "resultOk" : "resultLow")}</p>
-      </div>
+      <h1 className="nb-heading text-3xl">{t("results")}: {right} / {questions.length} {t("correctOf")}</h1>
+      <Note pose={right / questions.length >= 0.8 ? "party" : right / questions.length >= 0.5 ? "happy" : "ready"} size="nb-pop w-24">
+        {t(right / questions.length >= 0.8 ? "resultGreat" : right / questions.length >= 0.5 ? "resultOk" : "resultLow")} <Kao>{right / questions.length >= 0.8 ? "(ﾉ◕ヮ◕)ﾉ" : right / questions.length >= 0.5 ? "ヽ(・∀・)ノ" : "(｡•ᴗ•｡)"}</Kao>
+      </Note>
       <ol className="space-y-6">
         {questions.map((q, i) => {
           const response = session.responses[q.id] ?? "";
@@ -196,18 +199,18 @@ function Results({ bank, questions, session, onAgain }: { bank: Bank; questions:
           const passage = q.passageId && !shown.has(q.passageId) ? bank.passages[q.passageId] : undefined;
           if (q.passageId) shown.add(q.passageId);
           return (
-            <li key={q.id} className="space-y-2 border-t border-line pt-4">
+            <li key={q.id} className="nb-card space-y-2 p-4">
               {passage && <details><summary className="cursor-pointer py-1 font-semibold">{passage.title}</summary><Material passage={passage} showScript /></details>}
-              <p className={`font-semibold ${ok ? "text-good" : "text-bad"}`}>{ok ? "✓" : "✗"} {t("question")} {i + 1} · {q.topic} · {session.seconds[q.id] ?? 0}s</p>
+              <p className={`nb-display flex items-center gap-2 text-2xl ${ok ? "text-good" : "text-bad"}`}><PixelIcon name={ok ? "check" : "cross"} className="size-4" /><span className="sr-only">{ok ? "✓" : "✗"}</span>{t("question")} {i + 1} · {q.topic} · {session.seconds[q.id] ?? 0}s</p>
               <p className="whitespace-pre-line">{q.prompt}</p>
               <p className="whitespace-pre-line"><span className="text-muted">{t("yourAnswer")}: </span>{describeAnswer(q, response, t("blank"))}</p>
               {!ok && <p className="whitespace-pre-line"><span className="text-muted">{t("rightAnswer")}: </span>{describeAnswer(q, correctResponse(q), t("blank"))}</p>}
-              <p className="max-w-[68ch] rounded-lg bg-surface p-3">{q.explanation}</p>
+              <p className="max-w-[68ch] bg-lavender p-3">{q.explanation}</p>
             </li>
           );
         })}
       </ol>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-4">
         <button className="btn" onClick={onAgain}>{t("again")}</button>
         <Link className="btn-secondary" href="/">{t("home")}</Link>
       </div>

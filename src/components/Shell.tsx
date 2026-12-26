@@ -18,6 +18,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const settings = useLiveQuery(loadSettings, []);
   const lang = settings?.lang ?? "en";
   const theme = settings?.theme;
+  // ask the browser not to clear saved practice when space runs low
+  useEffect(() => { void navigator.storage?.persist?.(); }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
