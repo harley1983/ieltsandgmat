@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/Pixel";
 import type { Attempt, Essay } from "./store";
 
 /** Game points are worked out from practice that is already saved, so nothing new is stored. */
@@ -27,14 +28,14 @@ export function progress(attempts: Attempt[], essays: Essay[], today: string) {
   return { total, todayXp, ...level(total) };
 }
 
-export type Badge = { id: "first" | "streak3" | "streak7" | "essay" | "hundred"; icon: string; earned: boolean };
+export type Badge = { id: "first" | "streak3" | "streak7" | "essay" | "hundred"; icon: IconName; earned: boolean };
 
 export function badges(attempts: Attempt[], essays: Essay[], streakDays: number): Badge[] {
   return [
-    { id: "first", icon: "🐾", earned: attempts.length + essays.length > 0 },
-    { id: "essay", icon: "✍️", earned: essays.length > 0 },
-    { id: "streak3", icon: "🔥", earned: streakDays >= 3 },
-    { id: "streak7", icon: "🚀", earned: streakDays >= 7 },
-    { id: "hundred", icon: "💯", earned: attempts.filter((a) => a.correct).length >= 100 },
+    { id: "first", icon: "flag", earned: attempts.length + essays.length > 0 },
+    { id: "essay", icon: "pencil", earned: essays.length > 0 },
+    { id: "streak3", icon: "flame", earned: streakDays >= 3 },
+    { id: "streak7", icon: "star", earned: streakDays >= 7 },
+    { id: "hundred", icon: "trophy", earned: attempts.filter((a) => a.correct).length >= 100 },
   ];
 }
