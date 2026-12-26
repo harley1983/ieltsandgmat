@@ -3,6 +3,8 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect, useRef, useState } from "react";
 import { Material } from "@/components/Material";
 import { useApp } from "@/components/Shell";
+import { Kao } from "@/components/Pixel";
+import { Heading, Note, Win } from "@/components/ui";
 import { dayKey } from "@/lib/plan";
 import type { Question, Passage } from "@/lib/schema";
 import { buildFeedbackRequest, parseFeedback, taskBand, wordCount } from "@/lib/scoring";
@@ -53,11 +55,11 @@ export function Editor({ question, passage }: { question: Question; passage?: Pa
 
   return (
     <div className="space-y-4">
-      {passage && <div className="rounded-xl bg-surface p-4"><Material passage={passage} /></div>}
-      <p className="max-w-[68ch] whitespace-pre-line">{question.prompt}</p>
+      {passage && <Win file="data.csv"><Material passage={passage} /></Win>}
+      <Win file={`task${task}.txt`}><p className="max-w-[68ch] whitespace-pre-line">{question.prompt}</p></Win>
       {current ? (
         <>
-          <p className="font-semibold text-good">{t("submitted")}</p>
+          <Note pose="party">{t("submitted")} <Kao>(ﾉ◕ヮ◕)ﾉ</Kao></Note>
           <EssayView essay={current} question={question} passage={passage} />
           <button className="btn-secondary" onClick={() => { setEssayId(undefined); setText(""); setSeconds(0); }}>{t("newEssay")}</button>
         </>
@@ -75,9 +77,9 @@ export function Editor({ question, passage }: { question: Question; passage?: Pa
         </>
       )}
       {!current && !!essays?.length && (
-        <section className="space-y-2"><h2 className="font-semibold">{t("history")}</h2>
+        <section className="space-y-4"><Heading>{t("history")}</Heading>
           {essays.map((e) => (
-            <details key={e.id} className="border-t border-line">
+            <details key={e.id} className="nb-card px-3">
               <summary className="cursor-pointer py-3">{e.day} · {wordCount(e.text)} {t("words")}{e.feedback ? ` · ${t("band")} ${taskBand(e.feedback.bands).toFixed(1)}` : ""}</summary>
               <EssayView essay={e} question={question} passage={passage} />
             </details>
@@ -108,18 +110,18 @@ function EssayView({ essay, question, passage }: { essay: Essay; question: Quest
   const f = essay.feedback;
   return (
     <div className="space-y-4 py-2">
-      <p className="max-w-[68ch] whitespace-pre-line rounded-lg bg-surface p-3">{essay.text}</p>
+      <p className="max-w-[68ch] whitespace-pre-line bg-lavender p-3">{essay.text}</p>
       {f ? (
         <div className="space-y-3">
-          <p className="text-lg font-semibold">{t("band")} {taskBand(f.bands).toFixed(1)}</p>
+          <p className="nb-number text-4xl">{t("band")} {taskBand(f.bands).toFixed(1)}</p>
           <dl>{([["taskAch", f.bands.task], ["coherence", f.bands.coherence], ["lexis", f.bands.lexis], ["grammar", f.bands.grammar]] as const).map(([k, v]) => (
-            <div key={k} className="flex justify-between border-b border-line py-1"><dt>{t(k)}</dt><dd className="tabular-nums">{v.toFixed(1)}</dd></div>
+            <div key={k} className="flex justify-between border-b-2 border-line py-1"><dt>{t(k)}</dt><dd className="tabular-nums">{v.toFixed(1)}</dd></div>
           ))}</dl>
           <p>{f.summary}</p>
-          <h3 className="font-semibold">{t("errors")}</h3>
+          <h3 className="nb-display text-2xl">{t("errors")}</h3>
           <ul className="space-y-2">{f.errors.map((x, i) => <li key={i}><s className="text-bad">{x.quote}</s> → <strong>{x.fix}</strong><span className="block text-muted">{x.why}</span></li>)}</ul>
-          <h3 className="font-semibold">{t("rewrite")}</h3>
-          <p className="rounded-lg bg-surface p-3">{f.rewrite}</p>
+          <h3 className="nb-display text-2xl">{t("rewrite")}</h3>
+          <p className="bg-lavender p-3">{f.rewrite}</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -127,7 +129,7 @@ function EssayView({ essay, question, passage }: { essay: Essay; question: Quest
             <button className="btn" onClick={() => void copy()}>{t("getFeedback")}</button>
             {FEEDBACK_URL && <a className="btn-secondary" href={FEEDBACK_URL} target="_blank" rel="noreferrer">{t("openFeedback")}</a>}
           </div>
-          {status && <p role="status">{t(status)}</p>}
+          {status && <p role="status">{t(status)} {status === "copied" && <Kao>(｡•ᴗ•｡)</Kao>}</p>}
           {status === "copyFailed" && <textarea className="field h-32" readOnly value={request} onFocus={(e) => e.target.select()} />}
           <label className="block">{t("pasteBack")}<textarea className="field mt-1 h-24" value={pasted} onChange={(e) => setPasted(e.target.value)} /></label>
           {bad && <p role="alert" className="text-bad">{t("badResult")}</p>}
@@ -135,7 +137,7 @@ function EssayView({ essay, question, passage }: { essay: Essay; question: Quest
         </div>
       )}
       <details><summary className="cursor-pointer py-2 font-semibold">{t("selfCheck")}</summary>
-        <ul>{(["check1", "check2", "check3", "check4"] as const).map((k) => <li key={k}><label className="flex gap-3 py-2"><input type="checkbox" className="mt-1 size-5 shrink-0" />{t(k)}</label></li>)}</ul>
+        <ul>{(["check1", "check2", "check3", "check4"] as const).map((k) => <li key={k}><label className="flex min-h-11 items-center gap-3 py-2"><input type="checkbox" className="mt-1 size-5 shrink-0" />{t(k)}</label></li>)}</ul>
       </details>
       <details><summary className="cursor-pointer py-2 font-semibold">{t("model")}</summary>
         <p className="max-w-[68ch] whitespace-pre-line">{question.explanation}</p>

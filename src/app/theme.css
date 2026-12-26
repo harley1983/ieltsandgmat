@@ -1,22 +1,23 @@
-/* The look of the whole app lives here: colours, borders, shadows, radii, fonts, component classes. */
+/* The look of the whole app lives here: colours, borders, shadows, fonts, component classes.
+   Pixel neo-brutalism: flat colours, 3px borders, square corners, hard shadows. */
 
 :root {
   color-scheme: light dark;
-  --cream: light-dark(#f3f0e8, #1e1d1a);
-  --paper: light-dark(#fbfaf4, #292723);
-  --ink: light-dark(#1a1a1a, #f3f0e8);
-  --muted: light-dark(#55534d, #bdb9ae);
-  --edge: light-dark(#1a1a1a, #e9e4d6);
-  --on-tint: #1a1a1a; /* text on yellow, coral, mint and pink in both themes */
-  --yellow: light-dark(#ffd84d, #efcd5c);
-  --coral: light-dark(#f28b76, #e39482);
-  --blue: light-dark(#4a5fd6, #8b9aec);
-  --lavender: light-dark(#e4e8fa, #353849);
-  --mint: light-dark(#bfe8d6, #a9d3c1);
-  --pink: light-dark(#f9c6d4, #e3b2c0);
-  --on-blue: light-dark(#ffffff, #14141c);
+  --cream: light-dark(#f4efe1, #161616);
+  --paper: light-dark(#fffdf6, #232323);
+  --ink: light-dark(#111111, #f4efe1);
+  --muted: light-dark(#4d4a43, #c2beb2);
+  --edge: light-dark(#111111, #f4efe1);
+  --shade: light-dark(#111111, #000000);
+  --on-tint: #111111; /* text on yellow and coral in both themes */
+  /* one accent (yellow) and two supporting colours (coral, blue) */
+  --yellow: #ffd23f;
+  --coral: #ff8f7a;
+  --blue: light-dark(#2f3fc4, #9aa6ff);
+  --tint: light-dark(#ebe4d0, #33322e);
+  --on-blue: light-dark(#ffffff, #111111);
   --good: light-dark(#17663a, #8fd9ae);
-  --bad: light-dark(#a8243f, #f5a3b8);
+  --bad: light-dark(#a8243f, #ffa8ba);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -32,60 +33,78 @@
   --color-yellow: var(--yellow);
   --color-coral: var(--coral);
   --color-blue: var(--blue);
-  --color-lavender: var(--lavender);
-  --color-mint: var(--mint);
-  --color-pink: var(--pink);
+  --color-lavender: var(--tint);
+  --color-mint: var(--yellow);
+  --color-pink: var(--coral);
   /* names the other screens already use */
   --color-accent: var(--blue);
-  --color-accent-soft: var(--lavender);
+  --color-accent-soft: var(--tint);
   --color-good: var(--good);
   --color-bad: var(--bad);
   --color-series-1: var(--blue);
   --color-series-2: var(--coral);
-  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-display: var(--font-baloo), var(--font-space-grotesk), system-ui, sans-serif;
-  --radius-card: 20px;
-  --shadow-hard: 4px 4px 0 var(--edge);
-  --shadow-lift: 6px 6px 0 var(--edge);
-  --shadow-small: 2px 2px 0 var(--edge);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-number), system-ui, sans-serif;
+  --font-display: var(--font-pixel), ui-monospace, monospace;
+  --shadow-hard: 6px 6px 0 var(--shade);
+  --shadow-small: 3px 3px 0 var(--shade);
 }
 
 @layer components {
-  .nb-card { border: 2.5px solid var(--edge); border-radius: var(--radius-card); background: var(--paper); box-shadow: var(--shadow-hard); }
-  .nb-press { transition: transform 0.12s ease-out, box-shadow 0.12s ease-out; cursor: pointer; }
-  .nb-press:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-lift); }
-  .nb-press:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--edge); }
-  .nb-btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border: 2.5px solid var(--edge); border-radius: 999px; padding: 0 20px; font-weight: 700; box-shadow: var(--shadow-hard); }
-  .nb-pill { display: inline-flex; align-items: center; gap: 4px; border: 2px solid var(--edge); border-radius: 999px; padding: 2px 10px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
-  .nb-display { font-family: var(--font-display); font-weight: 700; line-height: 1.15; }
-  /* one card split into cells, as in the reference: 2 by 2 on phones, one row on wide screens */
-  .nb-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; }
-  .nb-stats > * { padding: 14px 16px; border-color: var(--edge); }
-  .nb-stats > :nth-child(odd) { border-right-width: 2.5px; }
-  .nb-stats > :nth-child(-n + 2) { border-bottom-width: 2.5px; }
+  .nb-card { border: 3px solid var(--edge); background: var(--paper); box-shadow: var(--shadow-hard); animation: nb-in 0.18s ease-out backwards; }
+  .nb-press { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; cursor: pointer; }
+  .nb-press:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--shade); }
+  .nb-press:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--shade); }
+  .nb-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; border: 3px solid var(--edge); padding: 0 20px; font-family: var(--font-number), system-ui, sans-serif; font-weight: 700; box-shadow: var(--shadow-hard); }
+  .nb-pill { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--edge); padding: 0 8px; font-family: var(--font-pixel), monospace; font-size: 18px; line-height: 24px; white-space: nowrap; }
+  .nb-display { font-family: var(--font-pixel), monospace; font-weight: 400; line-height: 1.1; }
+  .nb-number { font-family: var(--font-number), system-ui, sans-serif; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .nb-label { font-family: var(--font-pixel), monospace; font-size: 18px; line-height: 1.25; color: var(--muted); }
+  .nb-heading { display: inline-block; max-width: 100%; transform: rotate(-1deg); background: #111; color: var(--yellow); padding: 2px 12px; font-family: var(--font-pixel), monospace; font-weight: 400; line-height: 1.2; }
+  .nb-titlebar { display: flex; align-items: center; gap: 6px; border-bottom: 3px solid var(--edge); background: var(--tint); padding: 2px 10px; font-family: var(--font-pixel), monospace; font-size: 18px; }
+  .nb-titlebar i { width: 9px; height: 9px; flex: none; border: 2px solid var(--edge); background: var(--paper); }
+  .nb-titlebar i:first-child { background: var(--coral); }
+  .nb-titlebar i:nth-child(2) { background: var(--yellow); }
+  .nb-titlebar span { margin-left: 4px; }
+  /* one card split into blocks: 2 by 2 on phones, one row on wide screens */
+  .nb-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nb-stats > * { padding: 18px 16px; border-color: var(--edge); }
+  .nb-stats > :nth-child(odd) { border-right-width: 3px; }
+  .nb-stats > :nth-child(-n + 2) { border-bottom-width: 3px; }
   @media (min-width: 48rem) {
     .nb-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .nb-stats > * { border-right-width: 2.5px; border-bottom-width: 0 !important; }
+    .nb-stats > * { border-right-width: 3px; border-bottom-width: 0 !important; }
     .nb-stats > :last-child { border-right-width: 0; }
   }
-  .nb-label { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
-  .nb-skeleton { border: 2.5px solid var(--edge); border-radius: var(--radius-card); background: var(--lavender); animation: nb-pulse 1.2s ease-in-out infinite alternate; }
+  .nb-skeleton { border: 3px solid var(--edge); background: var(--tint); animation: nb-pulse 1s steps(3) infinite alternate; }
 
+  .pixel-bar { display: flex; height: 18px; gap: 2px; border: 2px solid var(--edge); padding: 2px; background: var(--paper); }
+  .pixel-bar i { flex: 1; background: var(--tint); }
+  .pixel-bar i.on { background: var(--blue); }
+  .kaomoji { display: inline-block; white-space: nowrap; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif; font-weight: 400; }
+
+  .mochi { overflow: visible; animation: mochi-idle 2.4s steps(1) infinite; }
+  .mochi-eyes { animation: mochi-blink 4s steps(1) infinite; transform-origin: 0 8px; }
+  .mochi-dots { animation: nb-pulse 0.6s steps(2) infinite alternate; }
+
+  .page-in { animation: nb-in 0.18s ease-out backwards; }
   .nb-tick { stroke-dasharray: 24; }
-  .nb-pop { animation: nb-pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both; }
-  .nb-pop .nb-tick { animation: nb-draw 0.3s 0.15s ease-out both; }
-  .nb-confetti { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border: 1px solid var(--edge); opacity: 0; animation: nb-burst 0.7s 0.15s ease-out forwards; }
+  .nb-pop { animation: nb-pop 0.2s steps(4) both; }
+  .nb-pop .nb-tick { animation: nb-draw 0.2s 0.1s steps(5) both; }
+  .nb-confetti { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; opacity: 0; animation: nb-burst 0.6s 0.1s steps(6) forwards; }
 }
 
-@keyframes nb-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
+@keyframes nb-in { from { opacity: 0; translate: 0 8px; } }
+@keyframes nb-pop { from { transform: scale(0.6); } to { transform: scale(1); } }
 @keyframes nb-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
-@keyframes nb-burst { 0% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(220deg); } }
-@keyframes nb-pulse { to { opacity: 0.5; } }
+@keyframes nb-burst { 0% { opacity: 1; transform: translate(-50%, -50%); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))); } }
+@keyframes nb-pulse { to { opacity: 0.45; } }
+@keyframes mochi-idle { 50% { transform: translateY(-3px); } }
+@keyframes mochi-blink { 94% { transform: scaleY(0.2); } 97% { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .nb-press { transition: none; }
   .nb-press:hover, .nb-press:active { transform: none; }
-  .nb-pop, .nb-pop .nb-tick, .nb-skeleton { animation: none; }
+  .nb-card, .page-in, .nb-pop, .nb-pop .nb-tick, .nb-skeleton, .mochi, .mochi-eyes, .mochi-dots { animation: none; }
   .nb-confetti { display: none; }
 }

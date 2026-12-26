@@ -7,7 +7,7 @@ import { useApp } from "./Shell";
 export function Material({ passage, showScript = false }: { passage: Passage; showScript?: boolean }) {
   return (
     <div className="space-y-3">
-      <h2 className="font-semibold">{passage.title}</h2>
+      <h2 className="nb-display text-2xl">{passage.title}</h2>
       {passage.text && (
         <div className="max-w-[68ch] space-y-3 whitespace-pre-line">{passage.text.replace(/\*\*/g, "")}</div>
       )}
@@ -73,7 +73,7 @@ function Figure({ figure, caption }: { figure: NonNullable<Passage["figure"]>; c
     <figure className="space-y-3">
       {series.length > 1 && (
         <ul className="flex gap-4 text-sm">{series.map((s, i) => (
-          <li key={s} className="flex items-center gap-2"><span className={`size-3 rounded-sm ${i ? "bg-series-2" : "bg-series-1"}`} />{s}</li>
+          <li key={s} className="flex items-center gap-2"><span className={`size-3 border-2 border-edge ${i ? "bg-series-2" : "bg-series-1"}`} />{s}</li>
         ))}</ul>
       )}
       <div className="space-y-2" aria-hidden>
@@ -83,7 +83,7 @@ function Figure({ figure, caption }: { figure: NonNullable<Passage["figure"]>; c
             <div className="space-y-0.5">
               {r.slice(1).map((v, i) => (
                 <div key={i} className="flex items-center gap-2">
-                  <span className={`h-3.5 rounded-r ${i ? "bg-series-2" : "bg-series-1"}`} style={{ width: `${(Number(v) / max) * 85}%` }} />
+                  <span className={`h-3.5 border-2 border-edge ${i ? "bg-series-2" : "bg-series-1"}`} style={{ width: `${(Number(v) / max) * 85}%` }} />
                   <span className="tabular-nums">{v}</span>
                 </div>
               ))}

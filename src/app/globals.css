@@ -5,18 +5,28 @@ body { background: var(--cream); color: var(--ink); font-family: var(--font-sans
 ::selection { background: var(--yellow); color: var(--on-tint); }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-/* Controls of the screens that are not restyled yet (Practice, Writing, Mistakes, Settings, question screen). */
+/* Form controls and buttons used by the practice, writing, mistakes and settings screens. */
 @layer components {
-  .btn, .btn-secondary, .btn-quiet { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; border-radius: 10px; padding: 0 16px; font-weight: 600; cursor: pointer; }
-  .btn { background: var(--blue); color: var(--on-blue); }
-  .btn-secondary { border: 1px solid var(--edge); }
-  .btn-secondary:hover, .btn-quiet:hover { background: var(--paper); }
-  .btn-quiet { color: var(--blue); padding: 0 10px; }
-  .btn:hover { filter: brightness(1.08); }
-  .btn:disabled, .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
-  .field { display: block; width: 100%; min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; background: var(--paper); padding: 10px 12px; font-size: 16px; caret-color: var(--blue); }
-  .choice { min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
-  .choice:hover { background: var(--paper); }
-  .choice:has(input:checked) { border-color: var(--blue); background: var(--lavender); box-shadow: 0 0 0 1px var(--blue); }
+  .btn, .btn-secondary, .btn-quiet { display: inline-flex; min-height: 48px; min-width: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; font-family: var(--font-number), system-ui, sans-serif; font-weight: 700; cursor: pointer; transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+  .btn, .btn-secondary { border: 3px solid var(--edge); box-shadow: var(--shadow-hard); }
+  .btn { background: var(--yellow); color: var(--on-tint); }
+  .btn-secondary { background: var(--paper); }
+  .btn:hover, .btn-secondary:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--shade); }
+  .btn:active, .btn-secondary:active { transform: translate(6px, 6px); box-shadow: 0 0 0 var(--shade); }
+  .btn-quiet { color: var(--blue); padding: 0 10px; text-decoration: underline; text-underline-offset: 4px; }
+  .btn:disabled, .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+  .field { display: block; width: 100%; min-height: 48px; border: 3px solid var(--edge); border-radius: 0; background: var(--paper); padding: 10px 12px; font-size: 16px; caret-color: var(--blue); }
+  input[type="file"].field::file-selector-button { min-height: 28px; margin-right: 12px; border: 2px solid var(--edge); background: var(--yellow); color: var(--on-tint); padding: 0 10px; font-weight: 700; }
+  .choice { min-height: 48px; border: 3px solid var(--edge); background: var(--paper); padding: 10px 14px; box-shadow: var(--shadow-small); cursor: pointer; }
+  .choice:hover { background: var(--tint); }
+  .choice:has(input:checked) { background: var(--yellow); color: var(--on-tint); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shade); }
   .choice:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+  summary { min-height: 44px; align-content: center; }
+  .row-link { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; font-weight: 600; transition: background 0.15s ease-out; }
+  .row-link:hover { background: var(--tint); }
+  .row-list > li + li { border-top: 3px solid var(--edge); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-secondary, .btn-quiet, .row-link { transition: none; }
+  .btn:hover, .btn-secondary:hover, .btn:active, .btn-secondary:active { transform: none; }
 }
